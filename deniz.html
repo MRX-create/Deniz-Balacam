@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<title>Dəniz üçün ❤️</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    background: url('https://picsum.photos/seed/picsum/1200/800') no-repeat center center/cover;
+    height: 100vh;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    position: relative;
+  }
+
+  .blur {
+    backdrop-filter: blur(8px);
+    background: rgba(0, 0, 0, 0.5);
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    color: #ffdd00;
+    font-size: 28px;
+    text-align: center;
+  }
+
+  button {
+    margin-top: 20px;
+    padding: 12px 24px;
+    font-size: 20px;
+    border: none;
+    border-radius: 8px;
+    background: crimson;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  button:hover {
+    transform: scale(1.1);
+  }
+
+  .hidden { display: none; }
+
+  .message {
+    font-size: 28px;
+    color: #ffdd00;
+    text-shadow: 0 0 10px black;
+    text-align: center;
+    animation: fadein 2s;
+  }
+  @keyframes fadein { from {opacity:0;} to {opacity:1;} }
+
+  .big-heart {
+    position: absolute;
+    font-size: 180px;
+    color: red;
+    text-shadow: 0 0 30px rgba(255,0,0,0.9);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%,100% { transform: translate(-50%, -50%) scale(1); }
+    50% { transform: translate(-50%, -50%) scale(1.1); }
+  }
+
+  .small-heart {
+    position: absolute;
+    font-size: 24px;
+    color: red;
+    text-shadow: 0 0 8px rgba(0,0,0,0.8);
+    transition: transform 3s ease-out, opacity 3s ease-in;
+  }
+
+  .deniz {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 18px;
+    font-weight: bold;
+    color: #ffdd00;
+    pointer-events: none;
+  }
+
+  .floating-img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    max-width: 80%;
+    max-height: 80%;
+    transition: transform 2s, opacity 2s;
+  }
+
+  .floating-text {
+    position: absolute;
+    top: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 28px;
+    font-weight: bold;
+    color: #ff9900;
+    text-shadow: 0 0 15px black;
+    opacity: 0;
+    transition: opacity 1s;
+  }
+</style>
+</head>
+<body>
+
+<div class="blur" id="first">
+  <div>Bu Sayt dünyanın ən gözəl qızı olan <b>Dəniz</b> üçün kodlandı ❤️</div>
+  <button onclick="nextStep()">İrəli</button>
+</div>
+
+<div class="blur hidden" id="second">
+  <div>Əgər gözəlsənsə bu butona bas 👉</div>
+  <button onclick="nextStep2()">Bas</button>
+</div>
+
+<div class="blur hidden" id="third">
+  <div class="message">Sən onsuz da gözəlsən ❤️</div>
+</div>
+
+<div id="big-heart" class="hidden">
+  <div class="big-heart">❤️<div class="deniz">Dəniz</div></div>
+</div>
+
+<img id="img" class="floating-img" src="https://hcagla.com/wp-content/uploads/2023/09/%F0%9D%98%9A%F0%9D%98%A2%F0%9D%98%B7%F0%9D%98%A6-%F0%9D%98%8D%F0%9D%98%B0%F0%9D%98%AD%F0%9D%98%AD%F0%9D%98%B0%F0%9D%98%B8-_%F0%9D%98%AF%F0%9D%98%B0-%F0%9D%98%B3%F0%9D%98%A6%F0%9D%98%B1%F0%9D%98%A6%F0%9D%98%A2%F0%9D%98%B5_-_3.jpeg" />
+
+<div id="floating-text" class="floating-text"></div>
+
+<audio id="bg-music" src="https://youtu.be/_F3bPHPi9Ps?si=EMMpD1v9Zv-Ad9Nc"></audio>
+
+<script>
+const music = document.getElementById('bg-music');
+
+function nextStep() {
+  document.getElementById("first").classList.add("hidden");
+  document.getElementById("second").classList.remove("hidden");
+}
+
+function nextStep2() {
+  document.getElementById("second").classList.add("hidden");
+  document.getElementById("third").classList.remove("hidden");
+
+  // Başla musiqi
+  music.play().catch(()=>{});
+
+  setTimeout(()=>{
+    document.getElementById("third").classList.add("hidden");
+    showBigHeart();
+  }, 2000);
+}
+
+function showBigHeart() {
+  const bh = document.getElementById("big-heart");
+  bh.classList.remove("hidden");
+
+  setTimeout(()=>{
+    bh.classList.add("hidden");
+    explodeHearts();
+  }, 3000);
+}
+
+function explodeHearts() {
+  const count = 30;
+  for(let i=0;i<count;i++){
+    const heart = document.createElement("div");
+    heart.className="small-heart";
+    heart.innerHTML="❤️<div class='deniz'>Dəniz</div>";
+    document.body.appendChild(heart);
+
+    const angle = Math.random()*2*Math.PI;
+    const distance = 100+Math.random()*300;
+    const x = Math.cos(angle)*distance;
+    const y = Math.sin(angle)*distance;
+
+    heart.style.left="50%";
+    heart.style.top="50%";
+    heart.style.transform=`translate(-50%,-50%)`;
+
+    setTimeout(()=>{
+      heart.style.transform=`translate(${x}px, ${y}px) scale(1.2)`;
+      heart.style.opacity="0";
+    },100);
+
+    setTimeout(()=>{ heart.remove(); },5000);
+  }
+
+  setTimeout(showImageTexts,2500);
+}
+
+function showImageTexts() {
+  const img = document.getElementById("img");
+  img.style.transform="translate(-50%,-50%) scale(1)";
+
+  const texts=[
+    "Ömer: Bilirəm Soyumusan mənnən",
+    "Ömer: Ama herşeye yeniden baslaya bilərik",
+    "Ömer: Mənə bir şans ver",
+    "Ömer: səni çox sevirəm"
+  ];
+  let i=0;
+  const ftext=document.getElementById("floating-text");
+
+  function showNext(){
+    if(i>=texts.length){
+      startFinalHearts();
+      return;
+    }
+    ftext.innerText=texts[i];
+    ftext.style.opacity="1";
+    setTimeout(()=>{
+      ftext.style.opacity="0";
+      i++;
+      setTimeout(showNext,500);
+    },2000);
+  }
+  showNext();
+}
+
+function startFinalHearts() {
+  const count=50;
+  for(let i=0;i<count;i++){
+    const heart=document.createElement("div");
+    heart.className="small-heart";
+    heart.innerHTML="❤️<div class='deniz'>Dəniz</div>";
+    document.body.appendChild(heart);
+
+    const angle=Math.random()*2*Math.PI;
+    const distance=200+Math.random()*300;
+    const x=Math.cos(angle)*distance;
+    const y=Math.sin(angle)*distance;
+
+    heart.style.left="50%";
+    heart.style.top="50%";
+    heart.style.transform=`translate(-50%,-50%)`;
+
+    setTimeout(()=>{
+      heart.style.transform=`translate(${x}px,${y}px) scale(1)`;
+    },100);
+  }
+
+  // 6 saniyədən sonra ekran qaralsın
+  setTimeout(()=>{
+    document.body.style.background="#000";
+    document.body.innerHTML="";
+  },6000);
+}
+</script>
+</body>
+</html>
